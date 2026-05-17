@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Pocket — Project Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E05A1A;
+    --dark: #0F0D0B;
+    --dark2: #1A1612;
+    --mid: #2C2620;
+    --text: #E8E0D8;
+    --text-muted: #9A8E84;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.4; }
+
+  .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; top: -30%; right: -15%; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(224,90,26,0.18) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
+  .hero-title { font-family: 'Space Mono', monospace; font-size: clamp(52px, 8vw, 110px); font-weight: 700; line-height: 0.95; letter-spacing: -3px; color: var(--text); margin-bottom: 12px; opacity: 0; animation: fadeUp 0.7s 0.35s forwards; }
+  .hero-title span { color: var(--orange); }
+  .hero-sub { font-size: clamp(14px, 2vw, 18px); color: var(--text-muted); max-width: 520px; margin-bottom: 56px; font-weight: 300; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+  .hero-meta { display: flex; gap: 40px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+  .meta-value { font-size: 14px; color: var(--text); font-weight: 500; }
+  .hero-badge { position: absolute; bottom: 60px; right: 60px; width: 140px; height: 140px; border: 1px solid rgba(224,90,26,0.3); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); line-height: 1.6; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 0 40px 120px; position: relative; z-index: 1; }
+
+  .section { margin-bottom: 100px; opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .section.visible { opacity: 1; transform: translateY(0); }
+  .section-num { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .section-title { font-family: 'Space Mono', monospace; font-size: clamp(26px, 4vw, 40px); font-weight: 700; line-height: 1.1; color: var(--text); margin-bottom: 32px; letter-spacing: -1px; }
+  .section-title em { color: var(--orange); font-style: normal; }
+  .divider { width: 60px; height: 2px; background: var(--orange); margin-bottom: 32px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05); margin-bottom: 40px; }
+  .stat-card { background: var(--dark2); padding: 32px 28px; }
+  .stat-num { font-family: 'Space Mono', monospace; font-size: 36px; font-weight: 700; color: var(--orange); line-height: 1; margin-bottom: 8px; }
+  .stat-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  p { font-size: 15px; color: #C8BEB5; line-height: 1.8; margin-bottom: 20px; }
+  p strong { color: var(--text); font-weight: 600; }
+
+  .feature-list { display: flex; flex-direction: column; gap: 2px; margin: 32px 0; }
+  .feature-item { display: grid; grid-template-columns: 48px 1fr; background: var(--dark2); border-left: 3px solid transparent; transition: border-color 0.2s; }
+  .feature-item:hover { border-left-color: var(--orange); }
+  .feature-num { display: flex; align-items: flex-start; justify-content: center; padding-top: 22px; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--orange); font-weight: 700; }
+  .feature-body { padding: 20px 24px 20px 0; }
+  .feature-title { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; letter-spacing: -0.3px; }
+  .feature-desc { font-size: 13px; color: var(--text-muted); line-height: 1.75; margin: 0; }
+
+  .quote { border-left: 3px solid var(--orange); padding: 16px 24px; margin: 32px 0; background: rgba(224,90,26,0.05); }
+  .quote p { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--text); line-height: 1.7; margin: 0; font-style: italic; }
+
+  .scenario-table { width: 100%; border-collapse: collapse; margin: 32px 0; }
+  .scenario-table th { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); text-align: left; padding: 12px 16px; border-bottom: 1px solid rgba(224,90,26,0.3); }
+  .scenario-table td { padding: 16px; font-size: 13px; color: #C8BEB5; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; line-height: 1.7; }
+  .scenario-table tr:last-child td { border-bottom: none; }
+  .scenario-table tr:hover td { background: rgba(224,90,26,0.04); }
+  .step-badge { display: inline-block; background: var(--orange); color: white; font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 8px; letter-spacing: 1px; }
+  .stage-name { font-weight: 600; color: var(--text); font-size: 13px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 32px 0; }
+  .info-card { background: var(--dark2); padding: 28px; }
+  .info-card-title { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; color: var(--orange); margin-bottom: 10px; }
+  .info-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+
+  .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 32px; }
+  .team-card { background: var(--dark2); padding: 28px; position: relative; overflow: hidden; transition: background 0.2s; }
+  .team-card:hover { background: var(--mid); }
+  .team-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--orange); transition: height 0.3s ease; }
+  .team-card:hover::before { height: 100%; }
+  .team-name { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; letter-spacing: -0.5px; }
+  .team-role { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; font-family: 'Space Mono', monospace; }
+  .team-bg { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+  .closing { text-align: center; padding: 80px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .closing-title { font-family: 'Space Mono', monospace; font-size: clamp(28px, 5vw, 52px); font-weight: 700; color: var(--orange); letter-spacing: -2px; margin-bottom: 16px; }
+  .closing-sub { font-size: 16px; color: var(--text-muted); font-style: italic; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 640px) {
+    .hero { padding: 60px 24px; }
+    main { padding: 0 24px 80px; }
+    .stat-grid, .two-col, .team-grid { grid-template-columns: 1fr; }
+    .hero-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-tag">Asian Hackathon for Green Future · Team KyulMyung · 2026</div>
+  <h1 class="hero-title">Energy<br><span>Pocket</span></h1>
+  <p class="hero-sub">Convert EV batteries into tradable and investable assets — energy that grows every time you park.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-label">Category</span><span class="meta-value">Commerce · Green Mobility · FinTech</span></div>
+    <div class="meta-item"><span class="meta-label">Contact</span><span class="meta-value">hw021029@gmail.com</span></div>
+    <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">KyulMyung (4 members)</span></div>
+  </div>
+  <div class="hero-badge">Project<br>Proposal<br>2026</div>
+</section>
+
+<main>
+
+  <!-- 01 -->
+  <section class="section">
+    <div class="section-num">01 — Problem</div>
+    <h2 class="section-title">The Idle<br><em>Battery Crisis</em></h2>
+    <div class="divider"></div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">600K+</div><div class="stat-desc">Registered EVs in South Korea, growing twofold since 2022</div></div>
+      <div class="stat-card"><div class="stat-num">22 hrs</div><div class="stat-desc">Average daily parking time per vehicle — battery entirely unused</div></div>
+      <div class="stat-card"><div class="stat-num">4×</div><div class="stat-desc">KEPCO time-of-use electricity rate variation across the day</div></div>
+    </div>
+
+    <p>South Korea's electric vehicle ecosystem is at an inflection point — yet a fundamental inefficiency persists at its core. Although the number of registered EVs has surpassed 600,000, each vehicle carries a battery capable of storing tens of kilowatt-hours of energy that sits entirely idle for more than 22 hours a day on average. This represents an enormous pool of distributed energy capacity that contributes nothing to either the owner's finances or the national grid.</p>
+
+    <p>The problem is compounded by South Korea's electricity pricing structure. Korea Electric Power Corporation (KEPCO) operates a time-of-use tariff system in which rates fluctuate by as much as fourfold depending on the hour — creating significant arbitrage potential between off-peak charging and peak-hour energy supply. Despite this, the infrastructure for individual EV owners to participate in these price differentials has never been built.</p>
+
+    <div class="quote">
+      <p>"In March 2026, a GIST research team demonstrated that cluster control technology — aggregating thousands of EVs into a single virtual battery — can reduce grid operating costs by 14.9%. The technical foundation exists. What is missing is a consumer-facing platform."</p>
+    </div>
+
+    <p>Existing Vehicle-to-Grid (V2G) services in Korea, including those developed for the Hyundai Ioniq lineup, are limited to corporate fleet operators or users with dedicated home charging infrastructure. Individual drivers parking at offices, shopping centers, or public lots have no mechanism to participate. This gap — between proven grid technology and the daily reality of millions of EV users — is precisely the opportunity Energy Pocket addresses.</p>
+  </section>
+
+  <!-- 02 -->
+  <section class="section">
+    <div class="section-num">02 — Solution</div>
+    <h2 class="section-title">Energy Pocket:<br><em>Every Park Earns</em></h2>
+    <div class="divider"></div>
+
+    <p>Energy Pocket is an in-car and app-integrated service that transforms EV batteries into tradable and investable financial assets. By embedding an AI-driven energy trading layer directly into the vehicle's infotainment system and linking it to a companion mobile app, Energy Pocket enables any EV owner — regardless of where they park — to generate passive income from their idle battery. The experience requires no behavioral change: the driver parks, and the system does the rest.</p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-num">01</div>
+        <div class="feature-body">
+          <div class="feature-title">Real-Time Power Sales & Automated Trading</div>
+          <p class="feature-desc">The system continuously monitors KEPCO's real-time electricity spot prices and dynamically adjusts energy sales based on user-defined parameters — such as minimum battery reserve and daily earnings targets. When prices reach a favorable threshold, Energy Pocket automatically sells a portion of the battery's stored energy back to the grid via V2G. Proprietary battery protection algorithms govern every transaction: charge-discharge cycles are constrained within safe parameters validated to prevent electrochemical degradation, ensuring that trading does not shorten the battery's lifespan. The entire process is invisible to the user — there is no app to open and no decision to make.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">02</div>
+        <div class="feature-body">
+          <div class="feature-title">Intelligent Profit Management — Three Allocation Channels</div>
+          <p class="feature-desc">Revenue generated through power sales is automatically distributed across three configurable channels. First, Charging Credits provide instant cashback applied to future charging sessions, directly reducing the user's EV running costs. Second, Renewable Energy Micro-Investment routes a user-defined share into curated green energy ETFs and renewable funds — allowing earnings from the car to compound back into the clean energy economy. Third, a Battery Replacement Reserve automatically accumulates savings earmarked for future battery replacement, removing the largest single long-term financial anxiety for EV owners. Users can adjust allocation splits at any time via the companion app.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">03</div>
+        <div class="feature-body">
+          <div class="feature-title">Emergency Power Mode & Carbon Credit Integration</div>
+          <p class="feature-desc">Beyond daily earning, Energy Pocket unlocks two additional value streams. In the event of a power outage, the vehicle automatically switches to home or building backup power mode, supplying emergency electricity without any manual setup. The platform also logs all V2G transactions as quantified carbon reduction data — measured in kilograms of CO₂ avoided — and links this record to carbon credit markets, generating a third income channel that grows passively alongside every energy trade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="section">
+    <div class="section-num">03 — User Scenario</div>
+    <h2 class="section-title">A Day in the Life<br><em>of an EV Owner</em></h2>
+    <div class="divider"></div>
+
+    <p><strong>Target User:</strong> Min-jun is a 34-year-old office worker in Seoul. He drives an EV to work, parks for roughly nine hours, and makes small stock investments on the side. He wants to grow his income without committing additional time — and is frustrated that his car, one of his largest assets, earns nothing while parked.</p>
+
+    <table class="scenario-table">
+      <thead>
+        <tr><th>Step</th><th>Stage</th><th>What Happens</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="step-badge">01</span></td>
+          <td><span class="stage-name">Morning Commute</span></td>
+          <td>Min-jun arrives at the office at 9:02 AM and parks in the company garage. He does nothing. Energy Pocket is already active via the in-car system.</td>
+        </tr>
+        <tr>
+          <td><span class="step-badge">02</span></td>
+          <td><span class="stage-name">Energy Pocket Activates</span></td>
+          <td>The system monitors KEPCO's real-time price feed. Battery state is at 72% — above his 40% reserve floor. The platform identifies peak-pricing conditions between 10:00–12:00 AM and begins selling energy at ₩142.3/kWh, the highest rate of the day.</td>
+        </tr>
+        <tr>
+          <td><span class="step-badge">03</span></td>
+          <td><span class="stage-name">Earnings Accumulate</span></td>
+          <td>By lunchtime, 12.8 kWh has been traded within the safe usage band. The car has generated ₩1,340 in gross earnings — without Min-jun having opened any app or made any decision.</td>
+        </tr>
+        <tr>
+          <td><span class="step-badge">04</span></td>
+          <td><span class="stage-name">Automated Profit Allocation</span></td>
+          <td>Earnings are distributed automatically: ₩1,340 as charging credits, ₩3,200 routed into a renewable energy ETF (including earlier trades this week), and 42 kg of CO₂ savings logged toward his carbon credit balance. Total weekly earnings: ₩24,800.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 04 -->
+  <section class="section">
+    <div class="section-num">04 — Market &amp; Business Model</div>
+    <h2 class="section-title">Opportunity &amp;<br><em>Revenue Model</em></h2>
+    <div class="divider"></div>
+
+    <p>South Korea's EV fleet is projected to surpass one million vehicles by 2027. If just 20% of current EV owners activate Energy Pocket, the aggregated virtual battery capacity would exceed several gigawatt-hours — comparable in scale to a mid-sized grid-scale energy storage facility. This creates a compelling network effect: the larger the participating fleet, the more precisely the system can optimize trading across usage patterns and grid demand signals.</p>
+
+    <p>Energy Pocket operates on a transaction-fee model, taking a small percentage of each energy sale executed on behalf of users. Additional revenue streams include premium subscription tiers offering advanced portfolio analytics, partnership fees from renewable energy fund providers integrated into the investment channel, and carbon credit brokerage commissions. Because the platform's value proposition grows with fleet size, user acquisition costs fall as monthly earnings become a visible, word-of-mouth driver of organic growth.</p>
+
+    <div class="two-col">
+      <div class="info-card">
+        <div class="info-card-title">Competitive Advantage</div>
+        <p>No existing platform enables individual EV owners to trade energy while parked at public or commercial locations. Energy Pocket's in-car integration layer — bypassing the need for dedicated home charging hardware — is the primary technical differentiator that unlocks the mass-market segment entirely ignored by current V2G operators.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Green Impact</div>
+        <p>Distributed V2G at scale contributes directly to grid stability and peak load reduction — reducing reliance on fossil-fuel peaker plants. The carbon credit logging system creates an auditable record of each user's environmental contribution, directly supporting Korea's 2030 national carbon neutrality targets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="section">
+    <div class="section-num">05 — Team</div>
+    <h2 class="section-title">Team<br><em>KyulMyung</em></h2>
+    <div class="divider"></div>
+
+    <p>KyulMyung is a cross-disciplinary team combining expertise in business strategy, product design, full-stack engineering, and operations management. The team was formed around a shared belief that the clean energy transition should generate tangible financial returns for everyday people — not just utilities and corporations.</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-name">Woo Ji Yoon</div>
+        <div class="team-role">Business Strategy</div>
+        <p class="team-bg">Seoul National University, Business Administration · CEO of IBB Global Academy · Extensive experience in institutional management and market strategy</p>
+      </div>
+      <div class="team-card">
+        <div class="team-name">Jeon Seong Won</div>
+        <div class="team-role">Design Manager</div>
+        <p class="team-bg">Korea University, Design · LG CNS Global Marketing Team · NTU Human AI-Interaction Lab — specialist in human-centered product design</p>
+      </div>
+      <div class="team-card">
+        <div class="team-name">Seo Ji Hoon</div>
+        <div class="team-role">Full-Stack Developer</div>
+        <p class="team-bg">KAIST, Computer Science · KAIST Geometric Computing Lab · Development and operation of large-scale educational web platforms</p>
+      </div>
+      <div class="team-card">
+        <div class="team-name">Lee Hyoung Won</div>
+        <div class="team-role">Operations Manager</div>
+        <p class="team-bg">Soongsil University, Global Commerce · Project Manager at AI-based news media platform startup · Experience in growth operations and team coordination</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing section">
+    <div class="closing-title">Energy Pocket</div>
+    <p class="closing-sub">Every time you park, your battery goes to work.</p>
+  </div>
+
+</main>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
